@@ -20,14 +20,6 @@ import kotlinx.coroutines.runBlocking
 class MainActivity : AppCompatActivity() {
     private val vm: AppViewModel by viewModels()
 
-    override fun onResume() {
-        super.onResume()
-        // Cheap email-verification recheck: at most one refresh per resume, only when signed
-        // in and still unverified, so verified admins stop looking like customers.
-        val user = com.google.firebase.auth.FirebaseAuth.getInstance().currentUser
-        if (user != null && !user.isEmailVerified) vm.refreshSession()
-    }
-
     override fun onCreate(savedInstanceState: Bundle?) {
         installSplashScreen()
         super.onCreate(savedInstanceState)

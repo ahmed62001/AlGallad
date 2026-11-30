@@ -27,8 +27,8 @@
     <string name="auth_no_account">عميل جديد؟ أنشئ حساب</string>
     <string name="auth_have_account">عندك حساب؟ سجّل دخول</string>
     <string name="email_rule">استخدم بريد إلكتروني حقيقي. كلمة المرور: 8 أحرف على الأقل بها حرف كبير وصغير ورقم ورمز.</string>
-    <string name="err_password_short">كلمة المرور لازم تكون 6 حروف على الأقل.</string>
-        <string name="err_password_weak">كلمة المرور لا تستوفي المتطلبات.</string>
+    <string name="err_password_short">كلمة المرور لازم تكون 8 حروف على الأقل وبها حروف وأرقام.</string>
+    <string name="err_password_weak">كلمة المرور لا تستوفي المتطلبات.</string>
     <string name="pw_req_length">8 أحرف على الأقل</string>
     <string name="pw_req_lower">حرف صغير (a-z)</string>
     <string name="pw_req_upper">حرف كبير (A-Z)</string>
@@ -38,7 +38,7 @@
     <string name="verify_dialog_body">أرسلنا رابط تفعيل إلى %1$s. افتحه ثم اضغط أنا فعّلت بريدي.</string>
     <string name="verify_continue">أنا فعّلت بريدي، متابعة</string>
     <string name="verify_resend">إعادة إرسال البريد</string>
-<string name="err_bad_credentials">اسم المستخدم أو كلمة المرور غلط.</string>
+    <string name="err_bad_credentials">البريد الإلكتروني أو كلمة المرور غلط.</string>
     <string name="err_user_disabled">الحساب ده موقوف. تواصل مع الدعم.</string>
     <string name="err_too_many_requests">محاولات كتير. استنى شوية وحاول تاني.</string>
     <string name="err_empty_password">اكتب كلمة المرور.</string>
@@ -50,9 +50,9 @@
     <string name="err_image_limit">تقدر تضيف لحد %1$d صور.</string>
     <string name="pick_from_files">اختر من الملفات</string>
     <string name="pick_files_hint">مفيش واحدة من الصور المختارة اتقريت. جرّب المتصفح بتاع الملفات.</string>
-    <string name="err_email_taken">اسم المستخدم ده مستخدم قبل كده.</string>
+    <string name="err_email_taken">البريد الإلكتروني ده مسجل قبل كده.</string>
     <string name="err_email_invalid">اكتب بريد إلكتروني صحيح.</string>
-    <string name="err_phone_invalid">اكتب رقم موبايل مصري صحيح، مثال +20XXXXXXXXXX.</string>
+    <string name="err_phone_invalid">اكتب رقم موبايل مصري صحيح، مثال 010XXXXXXXX.</string>
     <string name="err_email_not_verified">فعّل بريدك الإلكتروني قبل إرسال الطلب.</string>
     <string name="err_product_unavailable">بعض منتجات السلة غير متاحة. راجع السلة من فضلك.</string>
     <string name="verify_email_banner">تم إنشاء الحساب. فعّل بريدك الإلكتروني قبل الطلب.</string>
@@ -128,7 +128,6 @@
     <string name="delete_account_confirm">تحذف حسابك وبيانات ملفك؟ طلباتك السابقة بتفضل محفوظة كسجلات للمحل. العملية دي نهائية.</string>
     <string name="account_deleted">تم حذف الحساب.</string>
     <string name="privacy_policy">سياسة الخصوصية</string>
-    <string name="privacy_policy_url" translatable="false">https://example.com/privacy</string>
     <string name="resend_verification">إعادة إرسال رسالة التفعيل</string>
     <string name="i_verified">أنا فعّلت بريدي</string>
     <string name="price_check_ok">السعر مطابق</string>

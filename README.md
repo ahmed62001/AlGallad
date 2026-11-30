@@ -29,6 +29,8 @@ All engineering points below are verified against the source code under `app/src
 5. **Base64 WebP image pipeline on Spark-tier budgets** — Images are decoded with EXIF rotation, resized, encoded as WebP, Base64-encoded, and size-capped per document (thumb ≤ 15 KB, full images ≤ ~120 KB) to stay within Firestore limits (`ImageUtils.kt`, `Components.kt` `ImageCache`).
 6. **DataStore for local-only preferences** — Theme mode (System/Light/Dark), font scale, and language are persisted with AndroidX DataStore; nothing leaves the device (`ThemePrefs.kt`, `ProfileScreen.kt`).
 7. **Offline-friendly image cache** — In-memory LRU plus disk cache keyed by `productId_imgVersion_index` for Base64 product images (`Components.kt` `ImageCache`).
+8. **Guest browsing with optional sign-in** — Shoppers can browse products and cart without an account; sign-in is required only to place an order (`AppRoot.kt`, `AuthDefaults.kt`).
+9. **Price re-verification before checkout** — Customer-side fresh price check against Firestore and admin-side re-verification with mismatch flags (`PriceVerifier.kt`, `AppViewModel.kt`).
 
 ---
 
@@ -123,7 +125,7 @@ This repository deliberately contains **no secrets, API keys, signing files, Fir
 1. **Create a Firebase project** — Enable Email/Password Authentication and Cloud Firestore in the Firebase Console (Spark/free plan is sufficient).
 2. **Add Android config** — Download your project's `google-services.json` and save it locally as `app/google-services.json`. Use `app/google-services.json.example` only as a structural reference; it contains placeholders and must never be committed with real values.
 3. **Set your admin email** — Update `app/build.gradle.kts` (`ADMIN_EMAILS` buildConfig field) and `firebase/firestore.rules` (`isAdmin()` allowlist) with your own admin email.
-4. **Set your seller WhatsApp number** — Configured through the app's admin store-settings screen at runtime and stored in Firestore (`settings` document).
+4. **Set your seller WhatsApp number** — Configured through the app's admin store-settings screen at runtime and stored in Firestore (`settings/store` document).
 5. **Deploy Firestore rules/indexes** — Optionally deploy `firebase/firestore.rules` and `firebase/firestore.indexes.json` via the Firebase CLI.
 6. **Build a debug APK:**
 
@@ -154,5 +156,3 @@ Screenshots are omitted intentionally to avoid exposing real accounts or custome
 ---
 
 > Source published for portfolio viewing. All rights reserved.
-8. **Guest browsing with optional sign-in** — Shoppers can browse products and cart without an account; sign-in is required only to place an order (`AppRoot.kt`, `AuthDefaults.kt`).
-9. **Price re-verification before checkout** — Customer-side fresh price check against Firestore and admin-side re-verification with mismatch flags (`PriceVerifier.kt`, `AppViewModel.kt`).

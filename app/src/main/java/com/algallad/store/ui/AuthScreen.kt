@@ -41,6 +41,7 @@ import com.algallad.store.R
 import com.algallad.store.data.AuthDefaults
 import com.algallad.store.data.AuthErrorScope
 import com.algallad.store.data.Validators
+import com.algallad.store.clearSecureAuthScreen
 import com.algallad.store.secureAuthScreen
 import com.algallad.store.ui.theme.Brand
 
@@ -96,10 +97,10 @@ private fun PasswordChecklist(password: String) {
 @Composable
 fun AuthScreen(vm: AppViewModel) {
     val ctx = androidx.compose.ui.platform.LocalContext.current
-    androidx.compose.runtime.DisposableEffect(ctx) {
+    DisposableEffect(ctx) {
         val act = ctx as? androidx.appcompat.app.AppCompatActivity
         act?.secureAuthScreen()
-        onDispose { }
+        onDispose { act?.clearSecureAuthScreen() }
     }
     // Round 6 (Task D): guests open on SIGN-UP (see AuthDefaults); saved state still
     // wins after config change/process restore (rememberSaveable initializer semantics).

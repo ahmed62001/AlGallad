@@ -59,8 +59,9 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
     private fun failAuth(t: Throwable) {
         // Log the exception CLASS only — never the message (may contain PII).
         android.util.Log.w("AlGalladAuth", "auth failed: ${t.javaClass.simpleName}")
-        authError = mapAuthError(t)
-        message = str(mapAuthError(t).messageRes)
+        val mapped = mapAuthError(t)
+        authError = mapped
+        message = str(mapped.messageRes) + if (mapped.detail.isNotEmpty()) " ${mapped.detail}" else ""
     }
     private fun failAuthClient(e: AuthUiError) {
         authError = e
@@ -326,11 +327,12 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
 
     fun deleteAccount(password: String, onDone: () -> Unit) = launchBusy {
         // Play policy: in-app deletion. Re-authenticate, delete users/{uid}, delete Auth user, clear local data.
-        val s = session ?: return@launchBusy
+        if (session == null) return@launchBusy
         val user = com.google.firebase.auth.FirebaseAuth.getInstance().currentUser
         val email = user?.email.orEmpty()
+        if (user == null || email.isBlank()) return@launchBusy
         val cred = com.google.firebase.auth.EmailAuthProvider.getCredential(email, password)
-        if (user != null) user.reauthenticate(cred).await()
+        user.reauthenticate(cred).await()
         ordersJob?.cancel()
         Repo.deleteAccountCompletely()
         session = null
@@ -460,8 +462,9 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
                 p.copy(priceMinor = price) to q
             }
             val freshTotal = freshLines.sumOf { it.first.priceMinor * it.second }
-            // Customer-side price revalidation: stop + confirm if prices moved since the cart rendered.
-            if (forceTotal == null && freshTotal != shownTotal) {
+            // Customer-side price revalidation: stop + confirm if prices moved since the cart rendered or confirmed.
+            val expectedTotal = forceTotal ?: shownTotal
+            if (freshTotal != expectedTotal) {
                 pendingFreshTotal = freshTotal
                 return@launchBusy
             }
@@ -470,7 +473,7 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
                 id = Repo.newOrderId(),
                 orderNo = Repo.newOrderNo(),
                 userId = s.uid,
-                customerName = s.profile.fullName.ifBlank { authUser?.email.orEmpty() },
+                customerName = s.profile.fullName.ifBlank { authUser.email.orEmpty() },
                 customerPhone = s.profile.phone,
                 address = s.profile.address,
                 notes = clampTo(notes.trim(), Limits.NOTES),

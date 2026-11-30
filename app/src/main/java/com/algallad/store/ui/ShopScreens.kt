@@ -441,7 +441,7 @@ fun CartScreen(vm: AppViewModel, onBrowse: () -> Unit, onProfile: () -> Unit, on
                     Column(Modifier.padding(12.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
                         Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
                             Text(stringResource(R.string.total), style = MaterialTheme.typography.titleMedium)
-                            Text(priceLabel(vm.cartTotal), color = MaterialTheme.colorScheme.primary, style = MaterialTheme.typography.titleLarge)
+                            Text(priceLabelMinor(vm.cartTotalMinor), color = MaterialTheme.colorScheme.primary, style = MaterialTheme.typography.titleLarge)
                         }
                         GoldButton(
                             // Guest: auth at checkout, then return to the cart (spec).

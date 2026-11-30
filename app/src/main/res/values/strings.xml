@@ -52,7 +52,7 @@
     <string name="pick_files_hint">None of the selected images could be read. Try the file browser instead.</string>
     <string name="err_email_taken">This email is already registered.</string>
     <string name="err_email_invalid">Enter a valid email address.</string>
-    <string name="err_phone_invalid">Enter a valid Egyptian mobile number, e.g. +20XXXXXXXXXX.</string>
+    <string name="err_phone_invalid">Enter a valid Egyptian mobile number, e.g. 010XXXXXXXX.</string>
     <string name="err_email_not_verified">Please verify your email before sending an order.</string>
     <string name="err_product_unavailable">Some cart items are unavailable. Please review your cart.</string>
     <string name="verify_email_banner">Account created. Please verify your email before ordering.</string>
